@@ -12,12 +12,14 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 if __name__ == "__main__":
     print("🚀 Starting HR Resume Filter Flask App...")
     print("📊 Make sure your resumes.db file exists in the current directory")
-    
+
     try:
         from flask_app import app, HOST, PORT, DEBUG, DEMO_MODE
-        
+
         print(f"🌐 The app will be available at: http://localhost:{PORT}")
-        print(f"🔒 Demo Mode: {'ON (sensitive data masked)' if DEMO_MODE else 'OFF (full data shown)'}")
+        print(
+            f"🔒 Demo Mode: {'ON (sensitive data masked)' if DEMO_MODE else 'OFF (full data shown)'}"
+        )
         print("🛑 Press Ctrl+C to stop the server")
         print("-" * 50)
 

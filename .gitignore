@@ -80,17 +80,17 @@ Thumbs.db
 *.log
 processing.log
 
-# Extracted text files (optional - uncomment if you don't want to track extracted text)
-# extracted_text/
-# *.txt
+# Extracted text files
+extracted_text/
+*.txt
 
-# PDF images (optional - uncomment if you don't want to track converted images)
-# pdf_images/
-# *.png
+# PDF images
+pdf_images/
+*.png
 
-# Resume PDFs (optional - uncomment if you don't want to track the input PDFs)
-# resume/
-# *.pdf
+# Resume PDFs
+resume/
+*.pdf
 
 # Export files
 resumes_export.csv

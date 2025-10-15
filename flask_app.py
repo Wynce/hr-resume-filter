@@ -100,42 +100,46 @@ class FlaskCandidateFilter:
         """Mask sensitive information in demo mode"""
         if not self.demo_mode:
             return candidate
-        
+
         masked_candidate = candidate.copy()
-        
+
         # Mask email - show first 2 characters and domain
-        if masked_candidate.get('email'):
-            email = masked_candidate['email']
-            if '@' in email:
-                local, domain = email.split('@', 1)
+        if masked_candidate.get("email"):
+            email = masked_candidate["email"]
+            if "@" in email:
+                local, domain = email.split("@", 1)
                 if len(local) > 2:
-                    masked_local = local[:2] + '*' * (len(local) - 2)
+                    masked_local = local[:2] + "*" * (len(local) - 2)
                 else:
-                    masked_local = local[0] + '*' if len(local) > 1 else local
-                masked_candidate['email'] = f"{masked_local}@{domain}"
+                    masked_local = local[0] + "*" if len(local) > 1 else local
+                masked_candidate["email"] = f"{masked_local}@{domain}"
             else:
-                masked_candidate['email'] = email[:2] + '*' * (len(email) - 2) if len(email) > 2 else email
-        
+                masked_candidate["email"] = (
+                    email[:2] + "*" * (len(email) - 2) if len(email) > 2 else email
+                )
+
         # Mask phone - show first 3 and last 3 digits
-        if masked_candidate.get('phone'):
-            phone = masked_candidate['phone']
+        if masked_candidate.get("phone"):
+            phone = masked_candidate["phone"]
             # Remove all non-digits
-            digits = ''.join(filter(str.isdigit, phone))
+            digits = "".join(filter(str.isdigit, phone))
             if len(digits) >= 6:
-                masked_phone = digits[:3] + '*' * (len(digits) - 6) + digits[-3:]
+                masked_phone = digits[:3] + "*" * (len(digits) - 6) + digits[-3:]
                 # Try to preserve original format
-                if '-' in phone:
-                    masked_candidate['phone'] = phone.replace(digits, masked_phone)
-                elif ' ' in phone:
-                    masked_candidate['phone'] = phone.replace(digits, masked_phone)
+                if "-" in phone:
+                    masked_candidate["phone"] = phone.replace(digits, masked_phone)
+                elif " " in phone:
+                    masked_candidate["phone"] = phone.replace(digits, masked_phone)
                 else:
-                    masked_candidate['phone'] = masked_phone
+                    masked_candidate["phone"] = masked_phone
             else:
-                masked_candidate['phone'] = phone[:2] + '*' * (len(phone) - 2) if len(phone) > 2 else phone
-        
+                masked_candidate["phone"] = (
+                    phone[:2] + "*" * (len(phone) - 2) if len(phone) > 2 else phone
+                )
+
         # Mask name - show first name and last initial
-        if masked_candidate.get('name'):
-            name = masked_candidate['name']
+        if masked_candidate.get("name"):
+            name = masked_candidate["name"]
             name_parts = name.split()
             if len(name_parts) >= 2:
                 first_name = name_parts[0]
@@ -143,15 +147,17 @@ class FlaskCandidateFilter:
                 masked_name = f"{first_name} {last_name[0]}."
                 if len(name_parts) > 2:
                     # Handle middle names
-                    middle_names = ' '.join(name_parts[1:-1])
-                    masked_middle = ' '.join([part[0] + '.' for part in middle_names.split()])
+                    middle_names = " ".join(name_parts[1:-1])
+                    masked_middle = " ".join(
+                        [part[0] + "." for part in middle_names.split()]
+                    )
                     masked_name = f"{first_name} {masked_middle} {last_name[0]}."
-                masked_candidate['name'] = masked_name
+                masked_candidate["name"] = masked_name
             else:
                 # Single name - show first 3 characters
                 if len(name) > 3:
-                    masked_candidate['name'] = name[:3] + '*' * (len(name) - 3)
-        
+                    masked_candidate["name"] = name[:3] + "*" * (len(name) - 3)
+
         return masked_candidate
 
     def get_database_stats(self) -> Dict[str, Any]:
@@ -194,11 +200,11 @@ try:
     from config import DEMO_MODE, DATABASE_PATH, HOST, PORT, DEBUG
 except ImportError:
     # Fallback configuration
-    DEMO_MODE = os.getenv('DEMO_MODE', 'true').lower() in ('true', '1', 'yes', 'on')
-    DATABASE_PATH = os.getenv('DATABASE_PATH', 'resumes.db')
-    HOST = os.getenv('HOST', '0.0.0.0')
-    PORT = int(os.getenv('PORT', '7860'))
-    DEBUG = os.getenv('DEBUG', 'false').lower() in ('true', '1', 'yes', 'on')
+    DEMO_MODE = os.getenv("DEMO_MODE", "true").lower() in ("true", "1", "yes", "on")
+    DATABASE_PATH = os.getenv("DATABASE_PATH", "resumes.db")
+    HOST = os.getenv("HOST", "0.0.0.0")
+    PORT = int(os.getenv("PORT", "7860"))
+    DEBUG = os.getenv("DEBUG", "false").lower() in ("true", "1", "yes", "on")
 
 # Initialize filter app
 filter_app = FlaskCandidateFilter(db_path=DATABASE_PATH, demo_mode=DEMO_MODE)
@@ -226,10 +232,16 @@ def search_candidates():
     )
 
     # Apply masking in demo mode
-    masked_candidates = [filter_app.mask_sensitive_data(candidate) for candidate in candidates]
+    masked_candidates = [
+        filter_app.mask_sensitive_data(candidate) for candidate in candidates
+    ]
 
     return jsonify(
-        {"success": True, "candidates": masked_candidates, "count": len(masked_candidates)}
+        {
+            "success": True,
+            "candidates": masked_candidates,
+            "count": len(masked_candidates),
+        }
     )
 
 
@@ -267,7 +279,9 @@ def export_candidates():
     )
 
     # Apply masking in demo mode for export
-    masked_candidates = [filter_app.mask_sensitive_data(candidate) for candidate in candidates]
+    masked_candidates = [
+        filter_app.mask_sensitive_data(candidate) for candidate in candidates
+    ]
     csv_content = filter_app.export_filtered_results(masked_candidates)
 
     # Save to temporary file
@@ -399,7 +413,7 @@ if __name__ == "__main__":
         <p style="text-align: center; color: #666; margin-bottom: 30px;">
             Filter and search through candidate resumes with various criteria.
         </p>
-        
+
         <div style="text-align: center; margin-bottom: 20px;">
             <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
                 <input type="checkbox" id="demoModeToggle" checked>
@@ -477,7 +491,7 @@ if __name__ == "__main__":
     <script>
         // Initialize demo mode
         let currentDemoMode = true;
-        
+
         // Load demo mode status on page load
         fetch('/api/demo-mode')
         .then(response => response.json())
@@ -487,7 +501,7 @@ if __name__ == "__main__":
                 document.getElementById('demoModeToggle').checked = currentDemoMode;
             }
         });
-        
+
         // Handle demo mode toggle
         document.getElementById('demoModeToggle').addEventListener('change', function() {
             const demoMode = this.checked;
@@ -509,7 +523,7 @@ if __name__ == "__main__":
                 }
             });
         });
-        
+
         document.getElementById('searchForm').addEventListener('submit', function(e) {
             e.preventDefault();
             searchCandidates();
@@ -657,7 +671,9 @@ if __name__ == "__main__":
     print("🚀 Starting HR Resume Filter Flask App...")
     print("📊 Make sure your resumes.db file exists in the current directory")
     print(f"🌐 The app will be available at: http://localhost:{PORT}")
-    print(f"🔒 Demo Mode: {'ON (sensitive data masked)' if DEMO_MODE else 'OFF (full data shown)'}")
+    print(
+        f"🔒 Demo Mode: {'ON (sensitive data masked)' if DEMO_MODE else 'OFF (full data shown)'}"
+    )
     print("🛑 Press Ctrl+C to stop the server")
     print("-" * 50)
 
