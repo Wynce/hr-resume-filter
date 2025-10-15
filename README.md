@@ -9,8 +9,9 @@ A Python application that processes PDF resumes from a folder, extracts both raw
 - **Text File Output**: Saves extracted text to individual `.txt` files
 - **SQLite Database**: Stores all data with append/update functionality
 - **Error Logging**: Comprehensive logging with progress reporting
-- **Advanced Web Interface**: Modern Gradio-based web app for filtering and searching candidates
+- **Advanced Web Interface**: Modern Flask-based web app for filtering and searching candidates
 - **Multiple Filter Options**: Filter by skills, experience, education, status, name, email, and keywords
+- **Demo Mode**: Toggle to mask sensitive information (emails, phones, names) for privacy
 - **Export Functionality**: Export filtered results to CSV
 - **Interactive Mode**: Command-line interface for easy data exploration
 
@@ -24,7 +25,11 @@ hr-resume-filter/
 ├── resume_processor.py      # Main processing script
 ├── database.py              # Database operations
 ├── query_resumes.py         # Query/view stored data
-├── gradio_app.py           # Gradio web interface
+├── flask_app.py            # Flask web interface (recommended)
+├── run_flask_app.py        # Simple launcher for Flask app
+├── config.py               # Configuration settings
+├── toggle_demo_mode.py     # Demo mode toggle script
+├── gradio_app.py           # Gradio web interface (alternative)
 ├── run_gradio_app.py       # Simple launcher for Gradio app
 ├── resumes.db              # SQLite database (created at runtime)
 ├── requirements.txt         # Python dependencies
@@ -68,18 +73,44 @@ This will:
 
 ### 2. Launch Web Interface (Recommended)
 
-Start the modern Gradio web interface:
+Start the modern Flask web interface:
 
 ```bash
-python run_gradio_app.py
+python run_flask_app.py
 ```
 
 This will launch a web interface at `http://localhost:7860` with:
 - 🔍 **Advanced Search**: Keyword search across all fields
 - 🛠️ **Multiple Filters**: Filter by skills, experience, education, status, name, email
+- 🔒 **Demo Mode**: Toggle to mask sensitive information for privacy
 - 📊 **Statistics**: View database statistics
 - 📤 **Export**: Export filtered results to CSV
 - 🎨 **Modern UI**: Clean, intuitive interface
+
+#### Demo Mode Configuration
+
+The app includes a **Demo Mode** feature that masks sensitive information:
+
+- **🔒 Demo Mode ON**: Masks emails, phone numbers, and names for privacy
+- **🔓 Demo Mode OFF**: Shows full information
+
+**Toggle Demo Mode:**
+```bash
+# Turn demo mode ON (mask sensitive data)
+python toggle_demo_mode.py on
+
+# Turn demo mode OFF (show full data)
+python toggle_demo_mode.py off
+
+# Toggle current mode
+python toggle_demo_mode.py
+```
+
+**Environment Variables:**
+```bash
+export DEMO_MODE=false  # Turn off demo mode
+export DEMO_MODE=true   # Turn on demo mode (default)
+```
 
 ### 3. Command Line Interface
 

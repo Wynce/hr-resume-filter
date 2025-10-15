@@ -14,8 +14,9 @@ import json
 
 
 class FlaskCandidateFilter:
-    def __init__(self, db_path: str = "resumes.db"):
+    def __init__(self, db_path: str = "resumes.db", demo_mode: bool = True):
         self.db = ResumeDatabase(db_path)
+        self.demo_mode = demo_mode
 
     def get_all_candidates(self) -> List[Dict[str, Any]]:
         """Get all candidates from database"""
@@ -95,6 +96,64 @@ class FlaskCandidateFilter:
 
         return candidates
 
+    def mask_sensitive_data(self, candidate: Dict[str, Any]) -> Dict[str, Any]:
+        """Mask sensitive information in demo mode"""
+        if not self.demo_mode:
+            return candidate
+        
+        masked_candidate = candidate.copy()
+        
+        # Mask email - show first 2 characters and domain
+        if masked_candidate.get('email'):
+            email = masked_candidate['email']
+            if '@' in email:
+                local, domain = email.split('@', 1)
+                if len(local) > 2:
+                    masked_local = local[:2] + '*' * (len(local) - 2)
+                else:
+                    masked_local = local[0] + '*' if len(local) > 1 else local
+                masked_candidate['email'] = f"{masked_local}@{domain}"
+            else:
+                masked_candidate['email'] = email[:2] + '*' * (len(email) - 2) if len(email) > 2 else email
+        
+        # Mask phone - show first 3 and last 3 digits
+        if masked_candidate.get('phone'):
+            phone = masked_candidate['phone']
+            # Remove all non-digits
+            digits = ''.join(filter(str.isdigit, phone))
+            if len(digits) >= 6:
+                masked_phone = digits[:3] + '*' * (len(digits) - 6) + digits[-3:]
+                # Try to preserve original format
+                if '-' in phone:
+                    masked_candidate['phone'] = phone.replace(digits, masked_phone)
+                elif ' ' in phone:
+                    masked_candidate['phone'] = phone.replace(digits, masked_phone)
+                else:
+                    masked_candidate['phone'] = masked_phone
+            else:
+                masked_candidate['phone'] = phone[:2] + '*' * (len(phone) - 2) if len(phone) > 2 else phone
+        
+        # Mask name - show first name and last initial
+        if masked_candidate.get('name'):
+            name = masked_candidate['name']
+            name_parts = name.split()
+            if len(name_parts) >= 2:
+                first_name = name_parts[0]
+                last_name = name_parts[-1]
+                masked_name = f"{first_name} {last_name[0]}."
+                if len(name_parts) > 2:
+                    # Handle middle names
+                    middle_names = ' '.join(name_parts[1:-1])
+                    masked_middle = ' '.join([part[0] + '.' for part in middle_names.split()])
+                    masked_name = f"{first_name} {masked_middle} {last_name[0]}."
+                masked_candidate['name'] = masked_name
+            else:
+                # Single name - show first 3 characters
+                if len(name) > 3:
+                    masked_candidate['name'] = name[:3] + '*' * (len(name) - 3)
+        
+        return masked_candidate
+
     def get_database_stats(self) -> Dict[str, Any]:
         """Get database statistics"""
         return self.db.get_stats()
@@ -129,7 +188,20 @@ class FlaskCandidateFilter:
 
 # Initialize Flask app
 app = Flask(__name__)
-filter_app = FlaskCandidateFilter()
+
+# Import configuration
+try:
+    from config import DEMO_MODE, DATABASE_PATH, HOST, PORT, DEBUG
+except ImportError:
+    # Fallback configuration
+    DEMO_MODE = os.getenv('DEMO_MODE', 'true').lower() in ('true', '1', 'yes', 'on')
+    DATABASE_PATH = os.getenv('DATABASE_PATH', 'resumes.db')
+    HOST = os.getenv('HOST', '0.0.0.0')
+    PORT = int(os.getenv('PORT', '7860'))
+    DEBUG = os.getenv('DEBUG', 'false').lower() in ('true', '1', 'yes', 'on')
+
+# Initialize filter app
+filter_app = FlaskCandidateFilter(db_path=DATABASE_PATH, demo_mode=DEMO_MODE)
 
 
 @app.route("/")
@@ -153,8 +225,11 @@ def search_candidates():
         email_filter=data.get("email_filter", ""),
     )
 
+    # Apply masking in demo mode
+    masked_candidates = [filter_app.mask_sensitive_data(candidate) for candidate in candidates]
+
     return jsonify(
-        {"success": True, "candidates": candidates, "count": len(candidates)}
+        {"success": True, "candidates": masked_candidates, "count": len(masked_candidates)}
     )
 
 
@@ -163,6 +238,17 @@ def get_stats():
     """API endpoint for database statistics"""
     stats = filter_app.get_database_stats()
     return jsonify({"success": True, "stats": stats})
+
+
+@app.route("/api/demo-mode", methods=["GET", "POST"])
+def demo_mode():
+    """API endpoint for demo mode toggle"""
+    if request.method == "GET":
+        return jsonify({"success": True, "demo_mode": filter_app.demo_mode})
+    elif request.method == "POST":
+        data = request.get_json()
+        filter_app.demo_mode = data.get("demo_mode", True)
+        return jsonify({"success": True, "demo_mode": filter_app.demo_mode})
 
 
 @app.route("/api/export", methods=["POST"])
@@ -180,7 +266,9 @@ def export_candidates():
         email_filter=data.get("email_filter", ""),
     )
 
-    csv_content = filter_app.export_filtered_results(candidates)
+    # Apply masking in demo mode for export
+    masked_candidates = [filter_app.mask_sensitive_data(candidate) for candidate in candidates]
+    csv_content = filter_app.export_filtered_results(masked_candidates)
 
     # Save to temporary file
     temp_file = tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False)
@@ -311,6 +399,13 @@ if __name__ == "__main__":
         <p style="text-align: center; color: #666; margin-bottom: 30px;">
             Filter and search through candidate resumes with various criteria.
         </p>
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="demoModeToggle" checked>
+                <span>🔒 Demo Mode (masks sensitive information)</span>
+            </label>
+        </div>
 
         <form id="searchForm">
             <div class="form-group">
@@ -380,6 +475,41 @@ if __name__ == "__main__":
     </div>
 
     <script>
+        // Initialize demo mode
+        let currentDemoMode = true;
+        
+        // Load demo mode status on page load
+        fetch('/api/demo-mode')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                currentDemoMode = data.demo_mode;
+                document.getElementById('demoModeToggle').checked = currentDemoMode;
+            }
+        });
+        
+        // Handle demo mode toggle
+        document.getElementById('demoModeToggle').addEventListener('change', function() {
+            const demoMode = this.checked;
+            fetch('/api/demo-mode', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({demo_mode: demoMode})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentDemoMode = data.demo_mode;
+                    // Refresh results if there are any displayed
+                    if (document.getElementById('results').innerHTML.trim() !== '') {
+                        searchCandidates();
+                    }
+                }
+            });
+        });
+        
         document.getElementById('searchForm').addEventListener('submit', function(e) {
             e.preventDefault();
             searchCandidates();
@@ -526,8 +656,9 @@ if __name__ == "__main__":
 
     print("🚀 Starting HR Resume Filter Flask App...")
     print("📊 Make sure your resumes.db file exists in the current directory")
-    print("🌐 The app will be available at: http://localhost:7860")
+    print(f"🌐 The app will be available at: http://localhost:{PORT}")
+    print(f"🔒 Demo Mode: {'ON (sensitive data masked)' if DEMO_MODE else 'OFF (full data shown)'}")
     print("🛑 Press Ctrl+C to stop the server")
     print("-" * 50)
 
-    app.run(host="0.0.0.0", port=7860, debug=True)
+    app.run(host=HOST, port=PORT, debug=DEBUG)
