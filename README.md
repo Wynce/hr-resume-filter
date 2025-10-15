@@ -1,15 +1,17 @@
-# PDF Resume Parser
+# HR Resume Filter
 
-A Python application that processes PDF resumes from a folder, extracts both raw text and structured data, and stores everything in a SQLite database with query capabilities.
+A Python application that processes PDF resumes from a folder, extracts both raw text and structured data, and stores everything in a SQLite database with advanced filtering capabilities including a modern Gradio web interface.
 
 ## Features
 
-- **PDF Text Extraction**: Extracts text from PDF files using `pdfplumber`
+- **PDF Text Extraction**: Extracts text from PDF files using OpenAI API with Qwen3 vision model
 - **Structured Data Parsing**: Automatically extracts name, email, phone, skills, experience, and education
 - **Text File Output**: Saves extracted text to individual `.txt` files
 - **SQLite Database**: Stores all data with append/update functionality
 - **Error Logging**: Comprehensive logging with progress reporting
-- **Query Interface**: Search, filter, and export resume data
+- **Advanced Web Interface**: Modern Gradio-based web app for filtering and searching candidates
+- **Multiple Filter Options**: Filter by skills, experience, education, status, name, email, and keywords
+- **Export Functionality**: Export filtered results to CSV
 - **Interactive Mode**: Command-line interface for easy data exploration
 
 ## Project Structure
@@ -18,14 +20,22 @@ A Python application that processes PDF resumes from a folder, extracts both raw
 hr-resume-filter/
 ├── resume/                  # Input folder for PDF resumes
 ├── extracted_text/          # Output folder for .txt files
+├── pdf_images/              # Output folder for converted PDF images
 ├── resume_processor.py      # Main processing script
 ├── database.py              # Database operations
 ├── query_resumes.py         # Query/view stored data
+├── gradio_app.py           # Gradio web interface
+├── run_gradio_app.py       # Simple launcher for Gradio app
 ├── resumes.db              # SQLite database (created at runtime)
 ├── requirements.txt         # Python dependencies
 ├── processing.log          # Processing log file
 └── README.md               # This file
 ```
+
+## Prerequisites
+
+- **Qwen3 Server**: You need a running Qwen3 server at `http://127.0.0.1:1234`
+- **Python 3.8+**: Required for OpenAI client compatibility
 
 ## Installation
 
@@ -33,6 +43,10 @@ hr-resume-filter/
 2. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
+   ```
+3. **Start your Qwen3 server** (if not already running):
+   ```bash
+   # Make sure your Qwen3 server is running on http://127.0.0.1:1234
    ```
 
 ## Usage
@@ -52,9 +66,24 @@ This will:
 - Store everything in the SQLite database
 - Show progress and results
 
-### 2. Query and View Data
+### 2. Launch Web Interface (Recommended)
 
-#### Interactive Mode (Recommended)
+Start the modern Gradio web interface:
+
+```bash
+python run_gradio_app.py
+```
+
+This will launch a web interface at `http://localhost:7860` with:
+- 🔍 **Advanced Search**: Keyword search across all fields
+- 🛠️ **Multiple Filters**: Filter by skills, experience, education, status, name, email
+- 📊 **Statistics**: View database statistics
+- 📤 **Export**: Export filtered results to CSV
+- 🎨 **Modern UI**: Clean, intuitive interface
+
+### 3. Command Line Interface
+
+#### Interactive Mode
 ```bash
 python query_resumes.py --interactive
 ```
@@ -173,7 +202,9 @@ Enter command: list
 
 ## Dependencies
 
-- `pdfplumber`: PDF text extraction
+- `openai`: OpenAI client for Qwen3 API integration
+- `gradio`: Modern web interface for filtering and searching
+- `pandas`: Data manipulation for CSV export
 - `tqdm`: Progress bars
 - `tabulate`: Formatted table output
 - `sqlite3`: Database operations (built-in)

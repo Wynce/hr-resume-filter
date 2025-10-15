@@ -1,228 +1,169 @@
+--- Page 1 ---
 Edmund Hee
 Founder @ Gruda Tech | Data Scientist @ TML
+
 CONTACT
-ABOUT ME
-I founded Gruda Technologies, delivering data solutions for SMEs globally. Overseeing projects
-PHONE
-+60 14 920 2902 across international markets, I led aviation insights and real-time monitoring efforts. In mobile
-gaming, I provided data analyses for multiple brands, utilizing funnels for enhanced understanding.
-EMAIL
-Developing RESTful APIs for recommendations engine. Ensuring API security and orchestrating
-edmund@themobilelife.com
-real-time dashboards highlighted my data commitment.
-ADDRESS
-Kuala Lumpur, Malaysia
-MY WORK EXPERIENCE
+PHONE: +60 18 935 2002
+EMAIL: edmund@emobile.com
+ADDRESS: Kuala Lumpur, Malaysia
+
 EDUCATION
-2020 - Present Data Scientists
 2011 – 2014
-TheMobileLife
-Software Engineering Data Analyst and custom built data solutions for E-Games, and
-SuperStreams
-Aviation.
-University Tunku Abdul Rahman
-Aviation Company
-•Lead a team in constructing a comprehensive business overview
-encompassing flight searches, ticket purchases, and ancillary
-transactions.
-•Developed near real-time dashboard to effectively monitor the
+Software Engineering
+University Tunjung Abdul Rahman
+
 EXPERTISE
-performance of the aviation application, ensuring seamless
-operations
 • Data Architecture Design
-Game Recommendation Engine
 • Customer Needs Analysis
-•Personalised Suggestions: Developed a Game
-Recommendation Engine that personalised game suggestions
-• Business Process engineering based on user ratings, gameplay frequency, and current market
-trends.
-•Mobile App Performance Dashboard : Leverage user tracking
+• Business Process engineering
 • Defining Solutions and Scope
-data from GA4 to identify the Key Performance Index. Provide
-trends analysis and flow funnel to understand user behaviour in
-• Dashboard & Reports Development depth.
-• Customer Persona Development
+• Dashboard & Reports Development
+• Utilizing Google Analytics 4
+
+ABOUT ME
+I founded Gruda Technologies, delivering data solutions for SMEs globally. Overseeing projects across international borders, I built analytical insights and real-time monitoring systems to enable smarter decision-making for multiple brands. Leveraging AI security and understanding real-time dashboards highlighted my data commitment.
+
+MY WORK EXPERIENCE
+Data Scientists
+2020 – Present
+Thaleskis @ SuperSolutions
+• Analyzed & constructed a comprehensive business intelligence system to support decision-making, customer segmentation, and predictive analytics.
+• Developed real-time dashboards for effectively monitoring the performance of digital marketing campaigns, enhancing customer engagement and conversion rates.
+• Spearheaded a data pipeline to support the implementation of a recommendation engine. Ensured AI security and understanding real-time dashboards highlighted my data commitment.
+
 Google Analytics 4 Data Pipeline
-• Utilising Google Analytics 4 •Pipelines: Developed pipelines and SQL scripts to clean Google
-Analytics 4 Raw data and generate external table. Data saved in
-Parquet in Cloud Storage to ease in new table creation with new
-parameters/schema.
+• Developed a scalable, real-time pipeline to ingest and process data from Google Analytics 4. This enabled the creation of custom dashboards for business intelligence, supporting strategic decision-making and performance tracking.
+
+--- Page 2 ---
 MY WORK EXPERIENCE
-2019 - Present Founder
-Gruda Technologies
-Founded Gruda Technologies and lead a Data Team to Develop:
-Malaysia Data Analyst and custom built data solutions for Content Provider,
-Green Technologies, Aviation and E-Commerce.
-Lead a Data Team to Develop:
-Unified Data Platform Solutions for Malaysia, Singapore and China
+
+2019-Present
+Founder
+Grupa Technologies
+Data Analyst and Data Scientist in Charge of Building Data-Driven Platforms Solutions for Malaysia, Singapore and China
 Scope:
-• Implementing Data Lake, Data Warehouse, Self-Service
-Dashboards, Customer Persona and Recommendation Engine.
-• Custom built Google Analytics 4 event tracking for Web and
-Mobile Application
+• Implementing Data Lakes, Data Warehouses, Self-Service Dashboards, Customer Journey and Recommendation Engines
+• Creating Google Analytics & event tracking for Web and Mobile Applications
+
 Accomplishments:
-E-Commerce Web & Mobile Data Platform
-•Rebuilt GA4 Tracking: Enhanced web and mobile analytics by
-rebuilding GA4 tracking systems.
-•Data Pipelines & Dashboards: Established data pipelines using
-orchestration tools to streamline dashboard creation and data
-cleansing processes.
-•Team Leadership: Led a team of Data Analysts to develop 15
-self-service dashboards, supporting various departments.
-•Customer Persona Development: Integrated GA4 and user-
-generated data to create detailed customer personas, enhancing
-marketing and campaign strategy planning.
-Food & Beverage United Data Platform
-•All-in-One Data Platform: Led a data team to develop a
-comprehensive data platform for the F&B industry, improving
-operational efficiency with a centralised system for managing
-kitchen inspections, orders, customer interactions and employee
-information
-•Self-Service Dashboard: Developed sophisticated dashboards
-for user management, membership tracking, central-kitchen
-monitoring, HR functionalities and etc, enabling business to
-optimise performance.
-Green Tech Company
-•Comprehensive Carbon Analysis Dashboard: Created a
-dashboard to analyse carbon footprint and carbon waste for a
-green tech company.
-•Robust Data Pipelines: Developed data pipelines using Airflow
-and Airbytes to ingest data from MongoDB, Mixpanel Tracking
-Data, and MySQL into a centralised Data Lake.
-•Efficient Environment Monitoring: Enabled efficient monitoring
-and management of the company’s environment impact.
-•Informed Decision-Making: Empowered the company to make
-informed decisions to promote sustainability.
-•Promoting Sustainability: Supported the company’s efforts in
-driving sustainability through detailed and actionable insights.
-Content Recommendation Engine
-•User Behaviour Analysis : Utilised user impressions and trace
-data to learn and analyse user behaviour and preferences in
-news reading.
-•Correlation and Suggestion: Developed a News Content
-Recommendation Engine that draws correlations from user data
-to suggest articles aligned with their reading habits and
-interests.
-•Personalised Recommendations: Created personalised content
-recommendations to enhance the user experience by pushing
-content that matches individual preferences.
-•Enhanced Engagement: Increased the stickiness of mobile news
-app by providing engaging and relevant article suggestions.
-•Boosted Engagement Rates: Encouraged users to spend more
-time within the app, leading to higher engagement rates and
-increased return visits.
+• eCommerce Data Mart & Website Data Platform
+• Retail Big Data Tracking: Enhanced web and mobile analytics by implementing a data tracking system.
+• Data Platform & Dashboard: Established data pipelines using microservices, supporting real-time deployment, metrics and alerts.
+• Customer Journey & Personalization: Developed a customer journey platform to track user behavior, segment audiences and deliver personalized content.
+
+Front & Backend Data Platform
+• All-in-One Data Platform: Led a data team to develop a comprehensive platform that unified customer, product and transactional data.
+• Data Platform: Developed data pipelines using Apache Kafka, Spark Streaming, Hadoop, and MySQL to support real-time analytics.
+• Customer Journey & Personalization: Developed a customer journey platform to track user behavior, segment audiences and deliver personalized content.
+
+Gross Tech Company
+• Comprehensive Carbon Analytics Dashboard: Created a carbon footprint dashboard to track emissions and reduce costs.
+• Retail Data Platform: Developed data pipelines using Apache Kafka, Spark Streaming, Hadoop, and MySQL to support real-time analytics.
+• Customer Journey & Personalization: Developed a customer journey platform to track user behavior, segment audiences and deliver personalized content.
+
+• Personalized Recommendation: Created a personalized recommendation engine to increase customer engagement.
+• Enhanced Engagement Rates: Increased user engagement by 30% through personalized content and improved customer experience.
+
+--- Page 3 ---
 MY WORK EXPERIENCE
-2018 - Present Instructor
-TheLEAD
-Data Science 360
-Malaysia - Conducted comprehensive instruction on foundation Python
-programming for data ingestion and data cleaning purposes.
-- Educated students in utilising Standard Query Language for analytics
-within BigQuery
-- Guided students through the process of visualisation using Data Studio
-and effective storytelling techniques.
-- Enriched the learning experience by sharing valuable insights from
-industrial experience and real-world use cases.
-- Provided steps in sentiment analysis, enabling students to discern
-sentiments within short texts and comments effectively.
-- Taught students in the art of web scarping, equipping them with skills to
-collect valuable data from online sources.
-- Shared ways on handling structured and unstructured data, along with
-practical techniques for data cleaning.
-- Guided students through the intricacies of data clustering, enabling
-them to segment and organise vast datasets for targeted analytical
-purposes.
-Full Stack 360
-- Led comprehensive lessons on Python Django for robust web
+
+Instructor
+2018 - Present
+THEiAOD
+Manama
+
+- Conducted comprehensive instructor-led Foundation Python
+programming for beginners and intermediate learners.
+- Educated students in utilizing Standard Python Language syntax
+and efficient developing techniques.
+- Delivered learning experience by sharing valuable insights from
+theoretical and practical world, using real-world examples.
+- Developed courseware for both online and in-class learning
+environments while maintaining high standards with ability to
+adapt content based on student feedback.
+- Conducted weekly lab sessions and provided one-on-one support to
+students in their learning journey.
+
+Full Stack
+2017 - 2019
+Axiom Berhad
+Manama
+
+- Led comprehensive course on Python Django for initial web
 development.
-- Instructed students in the effective utilisation of the Express JS
-framework for backend server development.
-- Guided students through NuxtJS Framework for frontend development.
-- Equip students with the knowledge on streamlined deployment
-strategies for production project launch.
+- Instructed students in the effective utilization of the Express.js
+framework for backend project development.
+- Conducted weekly lab sessions and provided one-on-one support to
+students in their learning journey.
+
 Data Scientist
-2017 -2019
-AirAsia Berhad Firebase Analytics for Mobile Users:
-Malaysia - Implemented comprehensive measurement of total returning users and
-mobile application installations across distinct dimensions
-- Generated insights that hold a remarkable accuracy of 80% or more,
-with any deviations attributed to unique circumstances.
-Data Wrangling:
-- Conducted data wrangling to create two levels of dataset from raw data
-- Granular dataset optimised for diverse analysis purpose
-- Aggregated dataset designed to minimise query costs within BigQuery
-Recommendation of Cities Search:
-- Engineered a RESTful API to facilitate the delivery of recommended
-cities based on user searches on the web platform
-Push Notification Tool:
-- Developed a sophisticated push notification tool enabling different
-teams to push notifications tailored for targeted devices.
-- Streamlined push notification workflows, resulting in reduced
-development costs for both the mobile and web departments.
-- Utilised Python and Flask to construct the tool, which is hosted on
-Google App Engine, leveraging services like PubSub, Memcache,
-Cloud Storage, and Data Store.
-RESTful API Authentications:
-- Constructed an internal API Authentication Level to enhance security
-for APIs offered by the Data Science Team.
-- Implemented a mechanism to validate user access tokens using the
-Single-Sign-On (SSO) Engine before granting access to Data APIs.
-Near Real Time Dashboard & Products Dashboards:
-- Orchestrated the development of dynamic dashboards and established
-a robust data pipeline using DataFlow and PubSub, facilitating real-
-time data ingestion into BigQuery
-- Tailored for effectively overseeing the performance of payment
-gateways, ensuring seamless transaction operations.
-- Designed to provide insights into conversions based on various
-campaigns and their contribution to revenue generation.
-MY WORK EXPERIENCE
-2016 - 2017 Data Analyst & FullStack Python Developer
-Infin8co
-Technical Accomplishments
-Malaysia
-- Developed Django project for internal F&B receipt barcode generator
-testing tools, along with straightforward ETL engine to extract data from
-production,
-- Deployed project in AWS ECS using Docker containers and NGINX for
-efficient hosting
-Snowplow Analytics Implementation:
-- Implemented Snowplow Analytics using AWS Kinesis Streams.
-- Customised storage loader from Snowplow’s Github repository to
-enable storage of user-customised data models into PostgreSQL.
-- Integrated Apache Spark with Snowplow to process near real-time data
-streams from AWS Kinesis Streams.
-Loyalty Apps & F&B POS Data Engine:
-- Constructed a Python Django-based ETL engine worker for Loyalty
-Apps and F&B Point of Sale (POS) data, integrated with Celery Beat.
-Business Analysis Dashboard:
-- Developed Business Analysis Dashboard with Python, Django and
-Chart JS.
-- Delivered insights such as user behaviour, store sales performance,
-loyalty app adoption, frequent usage patterns, marketing campaign
-efficacy, user spending behaviour and demographic trends.
-2014 - 2016 Data Analyst & Java Backend Developer
-SecQme
-Data Analysis and Platform Development:
-WatchOverMe - Utilised open-source crime data (SODA) to generate location-based
-Malaysia
+2017 - 2019
+Axiom Berhad
+Manama
+
+- Conducted data wrangling to create high levels of dataset from raw data.
+- Extracted patterns and trends using Python programming tools such as
+Pandas, NumPy, Matplotlib, Seaborn and Scikit-learn.
+- Aggregated dataset designed to minimize query costs within BigQuery.
+
+Recommendation Engine
+2017 - 2019
+Axiom Berhad
+Manama
+
+- Developed a recommendation engine using collaborative filtering.
+- Implemented the development of recommender system for
+recommendation based on user behavior and product preference.
+
+RESTful API Authentication
+2017 - 2019
+Axiom Berhad
+Manama
+
+- Implemented a mechanism to validate user access using the
+Google Sign-In (GSI) system.
+
+--- Page 4 ---
+2016 - 2017
+IntelliJ
+Data Analyst & FullStack Python Developer
+Business Development
+- Developed Django project for internal AI-based mobile app generator
+- Using ML models, implemented AI engine to analyze user behavior data
+- Developed project in AWS EC2 and Docker containers and NOSQL for
+Back-end usage.
+Business Analytics Implementation
+- Implemented Business Analytics using AWS Glue Services
+- Customized data marts from SnowFlake (Data Warehouse) to enable storage of semi-structured time series data using Parquet/JSON
+- Integrated Spark with SnowFlake to process and analyze large datasets from various sources.
+Locally Apps & F&B POS Data Engine
+- Conducted in Python (Django-based) AI engine worker for locally
+Apps and F&B POS data (APIs, JSON, CSV, etc.).
+Business Analytics Dashboard
+- Developed Business Dashboards with Python, Django and
+D3.js.
+- Designed insights such as user behaviour, sales performance,
+locally apps, frequent usage patterns, marketing campaign
+efficacy, user spending behavior and demographic trends.
+2014 - 2016
+Systech
+Data Analyst & Java Backend Developer
+Mobile Application and Platform Development
+- Utilized open-source crime data (OSD) to generate location-based
 crime reports.
-- Extracted and processed real-time crime data from news portals using
-Rails.
-- Applied Latent Dirichlet Allocation ( Classification ) and Jaro-Wrinkler
-( Fuzzy Matcher ) techniques to ensure accurate data classification and
-matching for crime type from news portal
-ETL and API Development:
-- Constructed a crime data ETL worker in Rails, ensuring efficient data
-extraction, transformation and loading process.
-- Developed RESTful APIs for iOS and Android application using both
-J2EE and Rails.
-Data Analysis and Visualisation:
-- Created a robust platform with Rails for analysing and visualising crime
+- Extracted and processed real-time crime data from open source using
+Apache Spark, Hadoop, Kafka, Elasticsearch, and Cassandra.
+- Applied data mining techniques to generate real-time crime
+predictions for online users using machine learning models.
+ETL and API Development
+- Developed ETL tools in Java, Python and SQL to extract, transform,
+and load data from various sources.
+- Designed RESTful APIs in Java and Python to support real-time
+data ingestion, transformation, and delivery.
+Data Analysis and Visualisation
+- Created a visual platform with MapLibre and Leaflet to visualize crime
 data trends.
-- Performed in-depth exploratory analysis on open crime data from
-various US cities for the Walky Tracking App, unveiling crucial insights.
-Anomaly Detection and Safety Enhancement:
 - Engineered an anomaly detection mechanism to identify potential
-anomalous data in flagged places. ( High crime rate location )
-- Introduced exclusion zones to mitigate false negative crime grid
-analysis, enhancing the accuracy for safety assessments.
+anomalous data in flagged zones (high crime rate areas).
+- Developed statistical models to identify user behavior and predict
+crime patterns, enhancing the accuracy for safety assessments.

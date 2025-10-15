@@ -1,11 +1,15 @@
 import os
 import re
+import base64
 import logging
 from pathlib import Path
 from typing import Dict, Optional, Tuple
-import pdfplumber
+from openai import OpenAI
 from tqdm import tqdm
 from database import ResumeDatabase
+from pdf2image import convert_from_path
+from PIL import Image
+import io
 
 # Configure logging
 logging.basicConfig(
@@ -18,25 +22,106 @@ logger = logging.getLogger(__name__)
 
 class ResumeProcessor:
     def __init__(
-        self, resume_folder: str = "resume", output_folder: str = "extracted_text"
+        self,
+        resume_folder: str = "resume",
+        output_folder: str = "extracted_text",
+        images_folder: str = "pdf_images",
     ):
         self.resume_folder = Path(resume_folder)
         self.output_folder = Path(output_folder)
+        self.images_folder = Path(images_folder)
         self.db = ResumeDatabase()
 
-        # Create output folder if it doesn't exist
+        # Initialize OpenAI client for Qwen3
+        try:
+            import httpx
+
+            # Create a custom HTTP client with longer timeout for Qwen3 processing
+            http_client = httpx.Client(
+                base_url="http://127.0.0.1:1234/v1",
+                timeout=httpx.Timeout(120.0),  # 2 minutes timeout
+            )
+            self.client = OpenAI(
+                base_url="http://127.0.0.1:1234/v1",
+                api_key="dummy-key",  # Qwen3 doesn't require real API key
+                http_client=http_client,
+            )
+        except Exception as e:
+            logger.error(f"Failed to initialize OpenAI client: {e}")
+            # Fallback: create a mock client for testing
+            self.client = None
+
+        # Create output folders if they don't exist
         self.output_folder.mkdir(exist_ok=True)
+        self.images_folder.mkdir(exist_ok=True)
 
     def extract_text_from_pdf(self, pdf_path: Path) -> str:
-        """Extract text from PDF file"""
+        """Extract text from PDF file using OpenAI API with Qwen3 by converting PDF to images first"""
         try:
-            with pdfplumber.open(pdf_path) as pdf:
-                text = ""
-                for page in pdf.pages:
-                    page_text = page.extract_text()
-                    if page_text:
-                        text += page_text + "\n"
-                return text.strip()
+            if self.client is None:
+                raise Exception("OpenAI client not initialized")
+
+            # Convert PDF to images
+            logger.info(f"Converting PDF to images: {pdf_path}")
+            images = convert_from_path(pdf_path, dpi=200)
+
+            if not images:
+                raise Exception("No images could be extracted from PDF")
+
+            # Process each page
+            all_text = []
+            pdf_name = pdf_path.stem  # Get PDF filename without extension
+
+            for i, image in enumerate(images):
+                logger.info(f"Processing page {i+1}/{len(images)}")
+
+                # Save image to file for debugging/reference
+                image_filename = f"{pdf_name}_page_{i+1}.png"
+                image_path = self.images_folder / image_filename
+                image.save(image_path, "PNG")
+                logger.info(f"Saved image: {image_path}")
+
+                # Convert image to base64
+                img_buffer = io.BytesIO()
+                image.save(img_buffer, format="PNG")
+                img_base64 = base64.b64encode(img_buffer.getvalue()).decode("utf-8")
+
+                # Create message for this page
+                messages = [
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "text",
+                                "text": f"Please extract all text content from this resume page {i+1}. Return only the extracted text without any additional formatting or commentary.",
+                            },
+                            {
+                                "type": "image_url",
+                                "image_url": {
+                                    "url": f"data:image/png;base64,{img_base64}"
+                                },
+                            },
+                        ],
+                    }
+                ]
+
+                # Call OpenAI API for this page
+                response = self.client.chat.completions.create(
+                    model="qwen-vl-plus",  # Use Qwen3 vision model
+                    messages=messages,
+                    max_tokens=4000,
+                    temperature=0.1,
+                    timeout=120.0,  # 2 minutes timeout for processing
+                )
+
+                page_text = response.choices[0].message.content.strip()
+                if page_text:
+                    all_text.append(f"--- Page {i+1} ---\n{page_text}")
+
+            # Combine all pages
+            extracted_text = "\n\n".join(all_text)
+            return extracted_text
+
         except Exception as e:
             logger.error(f"Error extracting text from {pdf_path}: {str(e)}")
             raise
